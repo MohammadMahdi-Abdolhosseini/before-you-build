@@ -2,9 +2,9 @@
 
 **Research existing solutions before writing the first line of implementation.**
 
-Before You Build is an Agent Skill for new features, systems, and tools. It checks whether the project already has a suitable solution, looks for free and open-source options, and gives you a sourced recommendation before making changes.
+Before You Build checks whether your project already has a suitable solution, looks for free and open-source options, and gives you a sourced recommendation before making changes. It uses the open Agent Skills format for Claude Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Codex, and other compatible agents. [Agent Skills specification](https://agentskills.io/specification)
 
-[Install](#install) · [Usage](#usage) · [What you get](#what-you-get) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+[Install](#install) · [Usage](#usage) · [Use as a prompt](#use-as-a-prompt) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
 
 ## How it works
 
@@ -15,25 +15,37 @@ Before You Build is an Agent Skill for new features, systems, and tools. It chec
 
 ## Install
 
-From the project where you want to use the skill, pass the path to your checkout to the [Skills CLI](https://github.com/vercel-labs/skills).
+Run this from the project where you want to use the skill. Replace `../before-you-build` with the path to your checkout. The Skills CLI lets you select which detected agents to install it for. [Skills CLI installation reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
 
 ```sh
 npx skills add ../before-you-build --skill before-you-build
 ```
 
-For manual installation, create a `before-you-build` folder in your agent's skills directory. Copy `SKILL.md`, `LICENSE`, `references/`, and `agents/` into it. For Codex, use `.agents/skills/` in a project or `~/.agents/skills/` for all your projects. [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+Add `--agent` to select specific agents. Add `--global` to install for your user account across projects. [Agent names and install locations](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 
-The skill uses the [Agent Skills format](https://agentskills.io/specification). Your agent needs read access to the project for project-specific recommendations and public search access to verify external options.
+```sh
+npx skills add ../before-you-build --skill before-you-build --agent claude-code cursor github-copilot
+```
+
+For manual installation, create a `before-you-build` folder in your agent's skills directory and copy `SKILL.md`, `LICENSE`, and `references/` into it. Codex users can also copy `agents/` for the display name and suggested prompt. The workflow uses the agent's available project-reading and web-search tools.
 
 ## Usage
 
-Invoke it directly in Codex with `$before-you-build`. It can also be selected automatically by hosts that match skills to requests.
+Ask for **Before You Build** by name, or select `before-you-build` from your agent's skill picker or command menu if it has one. Agents that match skills to requests can also select it automatically.
 
-> $before-you-build Find the simplest way to save graphics settings between launches in this Unity project. Check what's already available and wait for my decision.
+> Use Before You Build to find the simplest way to save graphics settings between launches in this Unity project. Check what's already available and wait for my decision.
 
-> $before-you-build We need resumable CSV imports in this web app. Check whether an existing job tool would cover retries and progress reporting on our current stack.
+> Use Before You Build to evaluate resumable CSV imports in this web app. Check whether an existing job tool would cover retries and progress reporting on our current stack.
 
 If you've already chosen an approach and want to proceed immediately, say “Skip the research checkpoint.”
+
+## Use as a prompt
+
+If your agent can't load skills, attach or paste [SKILL.md](SKILL.md) and the [research guide](references/research-guide.md), then ask it to follow them. For a shorter version, paste this before your task or save it in the agent's persistent instructions if supported.
+
+> Before implementing a new feature, system, or tool, identify my must-haves and check whether my proposed approach fits them. Look for an existing solution in the project and its built-in capabilities. Search GitHub and relevant package registries or marketplaces for free and open-source options, including the Unity Asset Store for Unity work. Compare credible options with the simplest custom approach. Cite evidence for fit, costs, licenses, and recurring user feedback. Include review scores with review counts when available, and flag anything you couldn't verify. Recommend an approach and wait for my decision before changing files, installing dependencies, or implementing anything, even if you find no fit.
+
+If the agent lacks web access, give it relevant documentation, product listings, or reviews so it has evidence to compare.
 
 ## What you get
 

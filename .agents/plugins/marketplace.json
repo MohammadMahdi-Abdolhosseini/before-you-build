@@ -1,0 +1,20 @@
+{
+  "name": "before-you-build",
+  "interface": {
+    "displayName": "Before You Build"
+  },
+  "plugins": [
+    {
+      "name": "before-you-build",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

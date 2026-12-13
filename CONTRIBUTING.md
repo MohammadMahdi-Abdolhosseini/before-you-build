@@ -2,7 +2,7 @@
 
 When reporting a weak recommendation, include a sanitized prompt, the target stack and must-haves, the recommendation you saw, and links to any evidence the agent missed. Issues can also cover cases where the agent started implementation before you selected an approach.
 
-Keep the workflow in [SKILL.md](SKILL.md) and detailed evaluation guidance in the [research guide](references/research-guide.md). Make rules portable across ecosystems and keep examples small enough to reproduce.
+Keep the workflow in [SKILL.md](skills/before-you-build/SKILL.md) and detailed evaluation guidance in the [research guide](skills/before-you-build/references/research-guide.md). The Codex plugin and standalone installs use this same skill folder. Make rules portable across ecosystems and keep examples small enough to reproduce.
 
 Before submitting a change, try it on a prompt that exercises the changed rule. For changes to the decision checkpoint or fit criteria, cover these cases as relevant:
 

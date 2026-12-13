@@ -1,0 +1,4 @@
+interface:
+  display_name: "Build or Adopt"
+  short_description: "Research existing solutions before implementing"
+  default_prompt: "Use $build-or-adopt to compare existing solutions for my request and help me choose an approach."

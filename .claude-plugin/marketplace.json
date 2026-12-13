@@ -1,0 +1,14 @@
+{
+  "name": "before-you-build",
+  "description": "Research existing solutions before implementing.",
+  "owner": {
+    "name": "Before You Build contributors"
+  },
+  "plugins": [
+    {
+      "name": "before-you-build",
+      "source": "./",
+      "description": "Evaluate approaches and research existing solutions before implementing a feature, system, or tool."
+    }
+  ]
+}

@@ -27,6 +27,19 @@ In the Codex desktop app, open **Plugins**, select the **Before You Build** mark
 
 To install from the Codex CLI after registering the marketplace, run `codex plugin add before-you-build@before-you-build`.
 
+### Claude plugin
+
+To install from a local checkout, run these commands from the repository root.
+
+```sh
+claude plugin marketplace add .
+claude plugin install before-you-build@before-you-build
+```
+
+In Claude Code, run `/before-you-build:before-you-build` to invoke the bundled skill. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
+
+Once the repository is hosted on GitHub, open **Plugins → Add → Add marketplace → Add from a repository** in Claude and enter `OWNER/before-you-build`. Then select **Before You Build** to install it. [Claude Plugins instructions](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+
 ### Standalone skill
 
 Run this from the project where you want to use the skill. Replace `../before-you-build` with the path to your checkout. The Skills CLI lets you select which detected agents to install it for. [Skills CLI installation reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)

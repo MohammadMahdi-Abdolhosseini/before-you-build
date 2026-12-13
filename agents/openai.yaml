@@ -1,4 +1,4 @@
 interface:
-  display_name: "Build or Adopt"
+  display_name: "Before You Build"
   short_description: "Research existing solutions before implementing"
-  default_prompt: "Use $build-or-adopt to compare existing solutions for my request and help me choose an approach."
+  default_prompt: "Use $before-you-build to compare existing solutions for my request and help me choose an approach."

@@ -1,10 +1,10 @@
 ---
-name: build-or-adopt
+name: before-you-build
 description: Research and compare existing solutions before implementing a new feature, system, or tool. Use when asked to build a new capability or adopt a tool for one. Validate the approach, search for free and open-source options, and pause for the user's decision before changing the project.
 license: MIT
 ---
 
-# Build or Adopt
+# Before You Build
 
 ## Checkpoint
 

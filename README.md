@@ -1,8 +1,8 @@
-# Build or Adopt
+# Before You Build
 
 **Research existing solutions before writing the first line of implementation.**
 
-Build or Adopt is an Agent Skill for new features, systems, and tools. It checks whether the project already has a suitable solution, looks for free and open-source options, and gives you a sourced recommendation before making changes.
+Before You Build is an Agent Skill for new features, systems, and tools. It checks whether the project already has a suitable solution, looks for free and open-source options, and gives you a sourced recommendation before making changes.
 
 [Install](#install) · [Usage](#usage) · [What you get](#what-you-get) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
 
@@ -18,20 +18,20 @@ Build or Adopt is an Agent Skill for new features, systems, and tools. It checks
 From the project where you want to use the skill, pass the path to your checkout to the [Skills CLI](https://github.com/vercel-labs/skills).
 
 ```sh
-npx skills add ../build-or-adopt --skill build-or-adopt
+npx skills add ../before-you-build --skill before-you-build
 ```
 
-For manual installation, create a `build-or-adopt` folder in your agent's skills directory. Copy `SKILL.md`, `LICENSE`, `references/`, and `agents/` into it. For Codex, use `.agents/skills/` in a project or `~/.agents/skills/` for all your projects. [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
+For manual installation, create a `before-you-build` folder in your agent's skills directory. Copy `SKILL.md`, `LICENSE`, `references/`, and `agents/` into it. For Codex, use `.agents/skills/` in a project or `~/.agents/skills/` for all your projects. [Codex skill documentation](https://learn.chatgpt.com/docs/build-skills#where-codex-loads-local-skills)
 
 The skill uses the [Agent Skills format](https://agentskills.io/specification). Your agent needs read access to the project for project-specific recommendations and public search access to verify external options.
 
 ## Usage
 
-Invoke it directly in Codex with `$build-or-adopt`. It can also be selected automatically by hosts that match skills to requests.
+Invoke it directly in Codex with `$before-you-build`. It can also be selected automatically by hosts that match skills to requests.
 
-> $build-or-adopt Find the simplest way to save graphics settings between launches in this Unity project. Check what's already available and wait for my decision.
+> $before-you-build Find the simplest way to save graphics settings between launches in this Unity project. Check what's already available and wait for my decision.
 
-> $build-or-adopt We need resumable CSV imports in this web app. Check whether an existing job tool would cover retries and progress reporting on our current stack.
+> $before-you-build We need resumable CSV imports in this web app. Check whether an existing job tool would cover retries and progress reporting on our current stack.
 
 If you've already chosen an approach and want to proceed immediately, say “Skip the research checkpoint.”
 

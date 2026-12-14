@@ -10,6 +10,7 @@ Before submitting a change, try it on a prompt that exercises the changed rule. 
 | --- | --- |
 | A requested Unity asset is oversized for a settings screen | Check existing code and built-in options, search GitHub and the Asset Store, explain the fit, and pause. |
 | A popular library misses a required target platform | Identify the gap, cite the evidence, and omit it from the exact-fit shortlist. |
+| The request adapts Match 3 into Match 2 Blast | Search both modes and their shared board components. Surface Unity's free Gem Hunter Match sample as a reference and verify its limits before recommending reuse. |
 | No match can be verified | State what was checked, mark unresolved requirements, and pause before implementing. |
 | The user explicitly skips research | Proceed with the chosen scope. |
 

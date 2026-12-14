@@ -4,6 +4,8 @@
 
 - Search official engine, framework, or platform documentation for the required behavior. Check the project's existing code and dependency manifests for facilities it already uses.
 - Search GitHub by behavior, platform, and constraints. Search the relevant registry or marketplace with the same terms. Examples include the Unity Asset Store, npm, PyPI, NuGet, crates.io, and ecosystem-specific catalogs.
+- Check the ecosystem's official samples, demos, and starter projects for a reusable part of the workflow. For an adaptation request, search both the existing and desired workflows by name and search their shared components separately. For example, a Match 3 sample may be relevant to Match 2 Blast for level setup or board presentation even when its matching and input rules need replacement.
+- Open user-supplied candidates directly where access is available. If a listing cannot be verified, look for the publisher's documentation and report which facts remain unknown.
 - Follow plausible candidates to their documentation, examples, license, releases, and review or issue pages. Search results and marketing descriptions can identify candidates. Use direct evidence for the recommendation.
 - Keep public queries generic. Leave out private code, repository names, credentials, and internal project details.
 
@@ -44,5 +46,6 @@ A public repository needs an explicit license before you can present it as open 
 - **Covers the need** when sources verify all must-haves in the target environment.
 - **Requires additional work** when the approach has a known gap. Name the missing behavior and the work needed to close it.
 - **Unverified** when available sources leave a must-have unresolved. State what evidence or proof of concept would settle it.
+- **Useful reference** when a sample can inform specific components but the sources do not support adopting it as the foundation. Name the parts it demonstrates and the integration boundary that still needs testing.
 
 Disqualify options that violate a hard constraint. If a popular option targets the wrong problem, explain the mismatch in concrete terms when it helps the user's decision. Compare adoption with the effort and ongoing cost of the simplest implementation that meets the same requirements.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.1
+
+- Search official samples and starter projects alongside GitHub and marketplaces.
+- For adaptations, search the starting and target workflows and their shared components.
+- Evaluate user-supplied candidates and list useful partial fits with their limits.
+
 ## 0.3.0
 
 - Added an optional Python helper that inspects local manifests, previews GitHub candidates, and extracts targeted evidence during research.

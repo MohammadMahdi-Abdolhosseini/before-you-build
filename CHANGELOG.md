@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.0
+
+- Added an optional Python helper that inspects local manifests, previews GitHub candidates, and extracts targeted evidence during research.
+- Added selected public-page extraction, npm and PyPI metadata lookup, and per-run caching with an optional cache directory.
+- Kept the instruction-only workflow and the pause for the user's decision available in every agent.
+- Added a six-case replay benchmark and documented research-input savings separately from total session input.
+
 ## 0.2.0
 
 - Added a public quick start for Codex, Claude Code, and the cross-agent Skills CLI.

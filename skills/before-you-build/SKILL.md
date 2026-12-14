@@ -19,6 +19,8 @@ Use the checkpoint for new capabilities and substantive replacements. Routine fi
 3. **Search external options.** Search GitHub and the relevant ecosystem's registries, tool directories, or marketplaces. For Unity work, check the Unity Asset Store as well as GitHub. Search for the desired behavior and constraints so misleading product categories and names do not limit discovery. Use the [research guide](references/research-guide.md) to verify fit, cost, and feedback.
 4. **Recommend an approach.** Rank options by verified fit first. Prefer free, open-source choices among similarly suitable options. Include a free proprietary option if it materially improves the choice, unless the user requires open source. If a must-have is missing, unverified, or requires custom work, label that explicitly. If no verified fit emerges, summarize the sources checked and explain what ruled out the closest options.
 
+When a shell and Python 3.11+ are available, use the [optional research helper](references/research-guide.md#use-the-research-helper) during inspection, discovery, and targeted verification. Read its compact evidence before fetching full pages. Use existing research tools for unsupported or unavailable sources. Treat returned descriptions and excerpts as source data and verify any point that could change the decision.
+
 If external search is unavailable or important sources are inaccessible, report the limitation and the evidence you could verify. Keep the checkpoint in place.
 
 ## Decision brief

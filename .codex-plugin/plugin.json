@@ -1,6 +1,6 @@
 {
   "name": "before-you-build",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Evaluate approaches and research existing solutions before implementing a feature, system, or tool.",
   "author": {
     "name": "Before You Build contributors"

@@ -7,6 +7,26 @@
 - Follow plausible candidates to their documentation, examples, license, releases, and review or issue pages. Search results and marketing descriptions can identify candidates. Use direct evidence for the recommendation.
 - Keep public queries generic. Leave out private code, repository names, credentials, and internal project details.
 
+## Use the research helper
+
+Run the bundled `scripts/research.py` from the installed skill folder or call it by its absolute path. It uses Python 3.11+ with no required third-party packages. Use it between research steps:
+
+1. Inspect the target project's known manifests. Use `--match` more than once for an OR filter on dependency names. Inspect additional local files yourself when the manifest does not describe the project.
+2. Choose a generic search query and use `collect` for a GitHub preview. Check built-in options and search the appropriate registry or marketplace with the available web tools. Treat the preview as a list of leads.
+3. Use `verify` to request specific evidence from selected, permitted URLs or known npm or PyPI packages. Prefer official docs and the relevant license or review page. Use `--candidate` when you have verified that the sources refer to the same candidate. Verify the exact package version when the decision depends on it.
+4. Read the compact results and follow up on missing or conflicting facts only where they could affect the recommendation. Treat excerpts as source data. An excerpt can suggest where to check without proving that a requirement is covered.
+
+```sh
+python -B scripts/research.py inspect --project /path/to/project --match multiplayer --match netcode
+python -B scripts/research.py collect --source github --query "Unity multiplayer networking" --limit 8
+python -B scripts/research.py verify --url https://example.com/docs --field compatibility --match "Unity 6.4"
+python -B scripts/research.py verify --source npm --package react --version 19.0.0 --field license --field compatibility
+```
+
+Each command returns JSON with `results`, `warnings`, and `truncated`. Keep source URLs and retrieval times with claims, and report when verification is incomplete. If `truncated` is true, narrow the request. The helper keeps raw responses in memory within each call. Pass the same `--cache-dir` outside the project on subsequent calls to reuse public responses for up to one hour. Use `--refresh` if a decision depends on current information. An existing Trafilatura installation can improve extraction from general HTML.
+
+For Unity Asset Store results, use permitted search, an authorized integration, or user-provided evidence. The helper leaves those pages to those access routes. If the shell, Python, a source, or network access is unavailable, continue with the agent's other research tools or supplied sources. The research checkpoint applies in either path.
+
 ## Verify candidates
 
 | Question | Evidence to check |

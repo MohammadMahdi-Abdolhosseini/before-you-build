@@ -66,6 +66,8 @@ Before You Build gives you a pause to check those assumptions. Use it when choos
 
 External verification requires web or repository search. Project-specific advice depends on the context the agent can read.
 
+Agents with Python 3.11+ can use the [optional research helper](skills/before-you-build/references/research-guide.md#use-the-research-helper) to inspect manifests, collect GitHub candidates, and extract targeted evidence during the search. It returns compact JSON with source links so the agent can focus on comparing the options. The skill also works in agents that use their own web tools. [Replay benchmark](tests/fixtures/research/benchmark.md)
+
 ## Example
 
 **Request**

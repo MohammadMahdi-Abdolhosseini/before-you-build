@@ -25,7 +25,12 @@ def build_release(output: Path) -> None:
     if not notes or not notes.group(1).strip():
         raise ValueError(f"Missing changelog entry for {version}.")
 
-    skill_files = sorted(file.relative_to(ROOT) for file in (ROOT / SKILL).rglob("*") if file.is_file())
+    skill_files = sorted(
+        file.relative_to(ROOT) for file in (ROOT / SKILL).rglob("*")
+        if file.is_file() and not file.is_symlink()
+        and (file.suffix in {".md", ".py", ".yaml", ".yml"} or file == ROOT / SKILL / "LICENSE")
+        and not any(part.startswith(".") or part == "__pycache__" for part in file.relative_to(ROOT / SKILL).parts)
+    )
     if SKILL / "SKILL.md" not in skill_files:
         raise ValueError("Missing shared SKILL.md.")
 

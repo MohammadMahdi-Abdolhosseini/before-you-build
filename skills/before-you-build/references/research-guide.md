@@ -4,7 +4,8 @@
 
 - Search official engine, framework, or platform documentation for the required behavior. Check the project's existing code and dependency manifests for facilities it already uses.
 - Search GitHub by behavior, platform, and constraints. Search the relevant registry or marketplace with the same terms. Examples include the Unity Asset Store, npm, PyPI, NuGet, crates.io, and ecosystem-specific catalogs.
-- Check the ecosystem's official samples, demos, and starter projects for a reusable part of the workflow. For an adaptation request, search both the existing and desired workflows by name and search their shared components separately. For example, a Match 3 sample may be relevant to Match 2 Blast for level setup or board presentation even when its matching and input rules need replacement.
+- Check the ecosystem's official samples, demos, and starter projects for reusable components. For an adaptation request, search the starting workflow, the target workflow, and the capabilities they share. Verify which components work independently and which depend on the parts being replaced.
+- Search both for complete solutions and for components that meet individual must-haves. Check materially different approaches, such as project reuse, built-in capabilities, an existing dependency, adapting a sample, or a small custom implementation. When results are narrow, vary the vocabulary and source before concluding. Merge duplicate listings for the same project while keeping differences in terms or supported versions visible.
 - Open user-supplied candidates directly where access is available. If a listing cannot be verified, look for the publisher's documentation and report which facts remain unknown.
 - Follow plausible candidates to their documentation, examples, license, releases, and review or issue pages. Search results and marketing descriptions can identify candidates. Use direct evidence for the recommendation.
 - Keep public queries generic. Leave out private code, repository names, credentials, and internal project details.
@@ -18,11 +19,13 @@ Run the bundled `scripts/research.py` from the installed skill folder or call it
 3. Use `verify` to request specific evidence from selected, permitted URLs or known npm or PyPI packages. Prefer official docs and the relevant license or review page. Use `--candidate` when you have verified that the sources refer to the same candidate. Verify the exact package version when the decision depends on it.
 4. Read the compact results and follow up on missing or conflicting facts only where they could affect the recommendation. Treat excerpts as source data. An excerpt can suggest where to check without proving that a requirement is covered.
 
+Replace the placeholder values with the project, query, source, or package selected for the current task.
+
 ```sh
-python -B scripts/research.py inspect --project /path/to/project --match multiplayer --match netcode
-python -B scripts/research.py collect --source github --query "Unity multiplayer networking" --limit 8
-python -B scripts/research.py verify --url https://example.com/docs --field compatibility --match "Unity 6.4"
-python -B scripts/research.py verify --source npm --package react --version 19.0.0 --field license --field compatibility
+python -B scripts/research.py inspect --project "/path/to/project" --match "DEPENDENCY_TERM"
+python -B scripts/research.py collect --source github --query "PUBLIC_SEARCH_QUERY" --limit 8
+python -B scripts/research.py verify --url "PUBLIC_DOC_URL" --field compatibility --match "REQUIREMENT_TERM"
+python -B scripts/research.py verify --source npm --package "PACKAGE_NAME" --version "PACKAGE_VERSION" --field license --field compatibility
 ```
 
 Each command returns JSON with `results`, `warnings`, and `truncated`. Keep source URLs and retrieval times with claims, and report when verification is incomplete. If `truncated` is true, narrow the request. The helper keeps raw responses in memory within each call. Pass the same `--cache-dir` outside the project on subsequent calls to reuse public responses for up to one hour. Use `--refresh` if a decision depends on current information. An existing Trafilatura installation can improve extraction from general HTML.

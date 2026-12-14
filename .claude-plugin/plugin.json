@@ -1,6 +1,6 @@
 {
   "name": "before-you-build",
-  "version": "0.3.1",
+  "version": "0.3.2",
   "description": "Evaluate approaches and research existing solutions before implementing a feature, system, or tool.",
   "license": "MIT"
 }

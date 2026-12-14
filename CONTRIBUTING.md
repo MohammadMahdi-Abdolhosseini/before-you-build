@@ -12,3 +12,7 @@ Before submitting a change, try it on a prompt that exercises the changed rule. 
 | A popular library misses a required target platform | Identify the gap, cite the evidence, and omit it from the exact-fit shortlist. |
 | No match can be verified | State what was checked, mark unresolved requirements, and pause before implementing. |
 | The user explicitly skips research | Proceed with the chosen scope. |
+
+## Releases
+
+Update the version in both plugin manifests and add a matching entry to [CHANGELOG.md](CHANGELOG.md). Run `python scripts/package_release.py <output-directory>` to check the standalone and Codex ZIPs locally. When the version change reaches `main`, the [release workflow](.github/workflows/release.yml) packages that commit and publishes the versioned GitHub release. The workflow can also be run manually from `main`.

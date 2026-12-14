@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <title>Before You Build icon</title>
+  <rect width="256" height="256" rx="54" fill="#102522"/>
+  <path d="M148 148l45 45" stroke="#A8D9B6" stroke-width="15" stroke-linecap="round"/>
+  <circle cx="109" cy="109" r="53" fill="#1B3832" stroke="#A8D9B6" stroke-width="15"/>
+  <path d="M84 109l17 17 31-32" fill="none" stroke="#A8D9B6" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

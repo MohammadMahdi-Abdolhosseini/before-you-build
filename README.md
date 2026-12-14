@@ -1,84 +1,98 @@
 # Before You Build
 
-**Research existing solutions before writing the first line of implementation.**
+![Before You Build. Find what already solves the problem.](assets/banner.svg)
 
-Before You Build checks whether your project already has a suitable solution, looks for free and open-source options, and gives you a sourced recommendation before making changes. It uses the open Agent Skills format for Claude Code, Cursor, Gemini CLI, GitHub Copilot, OpenCode, Codex, and other compatible agents. [Agent Skills specification](https://agentskills.io/specification)
+**A free, cross-agent skill that researches existing solutions before your coding agent starts implementing.**
 
-[Install](#install) · [Usage](#usage) · [Use as a prompt](#use-as-a-prompt) · [Contributing](CONTRIBUTING.md) · [MIT License](LICENSE)
+[Quick start](#quick-start) · [Why use it](#why-use-it) · [Example](#example) · [Releases](https://github.com/MohammadMahdi-Abdolhosseini/before-you-build/releases) · [MIT License](LICENSE)
 
-## How it works
+## Quick start
 
-1. **Define the need.** Identify the outcome, must-haves, and project constraints.
-2. **Compare solutions.** Check existing code, built-in features, established approaches, and the simplest custom implementation. Search GitHub and relevant registries or marketplaces, including the Unity Asset Store for Unity projects.
-3. **Verify the shortlist.** Check each candidate against the actual requirements and verify cost, license, compatibility, and user feedback.
-4. **Choose a direction.** Review the recommendation and decide whether to reuse, adopt, or build. The agent waits for that decision even when it finds no suitable external option.
-
-## Install
-
-### Codex plugin
-
-From the local checkout, register the repository marketplace.
+From the project where you want the skill, run:
 
 ```sh
-codex plugin marketplace add .
+npx skills add MohammadMahdi-Abdolhosseini/before-you-build --skill before-you-build
 ```
 
-In the Codex desktop app, open **Plugins**, select the **Before You Build** marketplace, and install **Before You Build**. [Codex plugin marketplaces](https://developers.openai.com/plugins/build/plugins#build-your-own-curated-plugin-list)
+Select your agent when prompted. This works with Claude Code, Codex, Cursor, Gemini CLI, GitHub Copilot, OpenCode, and other supported clients. Add `--global` to install it for your projects on this machine. [Skills CLI compatibility](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
 
-To install from the Codex CLI after registering the marketplace, run `codex plugin add before-you-build@before-you-build`.
+Then ask your agent:
 
-### Claude plugin
+> Use Before You Build. I want to add resumable CSV imports to this project. Check existing options and wait for my decision.
 
-To install from a local checkout, run these commands from the repository root.
+<details>
+<summary>Install as a Codex or Claude plugin</summary>
+
+**Codex**
 
 ```sh
-claude plugin marketplace add .
+codex plugin marketplace add MohammadMahdi-Abdolhosseini/before-you-build
+codex plugin add before-you-build@before-you-build
+```
+
+After adding the marketplace, you can also install **Before You Build** from the **Plugins** page in Codex. [Codex marketplace instructions](https://developers.openai.com/plugins/build/plugins#add-a-marketplace-from-the-cli)
+
+**Claude Code**
+
+```sh
+claude plugin marketplace add MohammadMahdi-Abdolhosseini/before-you-build
 claude plugin install before-you-build@before-you-build
 ```
 
-In Claude Code, run `/before-you-build:before-you-build` to invoke the bundled skill. [Claude Code marketplace instructions](https://code.claude.com/docs/en/plugins/create-marketplace)
+Invoke it with `/before-you-build:before-you-build`. In Claude's web or desktop app, use **Plugins → Add → Add marketplace → Add from a repository** with the same GitHub address. [Claude marketplace instructions](https://support.claude.com/en/articles/13837440-use-plugins-in-claude#h_5b6328c194)
 
-Once the repository is hosted on GitHub, open **Plugins → Add → Add marketplace → Add from a repository** in Claude and enter `OWNER/before-you-build`. Then select **Before You Build** to install it. [Claude Plugins instructions](https://support.claude.com/en/articles/13837440-use-plugins-in-claude)
+</details>
 
-### Standalone skill
+<details>
+<summary>Install manually or use as a prompt</summary>
 
-Run this from the project where you want to use the skill. Replace `../before-you-build` with the path to your checkout. The Skills CLI lets you select which detected agents to install it for. [Skills CLI installation reference](https://github.com/vercel-labs/skills/blob/main/docs/commands.md#skills-add)
+Download the standalone skill ZIP from [Releases](https://github.com/MohammadMahdi-Abdolhosseini/before-you-build/releases), or copy the [skill folder](skills/before-you-build/) into your agent's skills directory. Keep the folder name `before-you-build` and its contents together.
 
-```sh
-npx skills add ../before-you-build --skill before-you-build
+If your agent can't load skills, attach or paste [SKILL.md](skills/before-you-build/SKILL.md) and its [research guide](skills/before-you-build/references/research-guide.md), then ask the agent to follow them.
+
+</details>
+
+## Why use it
+
+A new feature can start with the wrong assumption about what needs to be built. An editor feature, an existing dependency, or a small adapter may already solve the problem. A popular library may still miss a required platform, license, or workflow.
+
+Before You Build gives you a pause to check those assumptions. Use it when choosing how to build a feature, evaluating a suggested dependency, or deciding whether a shared tool is worth maintaining.
+
+| Step | What the agent does |
+| --- | --- |
+| **Research** | Identifies must-haves, checks existing code and built-in features, then searches GitHub and relevant registries or marketplaces, including the Unity Asset Store for Unity work. |
+| **Compare** | Verifies fit, license, cost, compatibility, integration effort, and user feedback. Marks missing evidence or features explicitly. |
+| **Decide** | Recommends a direction and waits for your choice before editing files, installing dependencies, or implementing anything. |
+
+External verification requires web or repository search. Project-specific advice depends on the context the agent can read.
+
+## Example
+
+**Request**
+
+> I want to create a multiplayer tool package for Unity that lets two developers test a scene and simulate a poor connection.
+
+**Example decision brief**
+
+| Option | Fit |
+| --- | --- |
+| Unity Multiplayer Play Mode and Multiplayer Tools | Covers the immediate editor workflow with multiple local players and a network simulator. |
+| Runtime networking library | Relevant if the scope grows to online gameplay or session handling. |
+| Custom editor package | Consider it if a repeated team workflow remains after trying the built-in tools. |
+
+**Recommendation** Try the Unity packages first. If they cover the workflow, there’s no custom package to maintain. Wait for the user to choose before installing anything. [Unity multiplayer tooling](https://docs.unity.com/en-us/multiplayer)
+
+## Make it a project default
+
+Use your agent's project instructions file, such as `AGENTS.md` or `CLAUDE.md`, to request the checkpoint even when the prompt omits the skill name.
+
+```text
+Before implementing a new feature, system, or tool, use the installed Before You Build skill.
+Research existing options, show the evidence, and wait for my decision before changing the project.
 ```
 
-Add `--agent` to select specific agents. Add `--global` to install for your user account across projects. [Agent names and install locations](https://github.com/vercel-labs/skills/blob/main/docs/agents.md)
+For a task where the approach is already decided, say “Skip the research checkpoint.”
 
-```sh
-npx skills add ../before-you-build --skill before-you-build --agent claude-code cursor github-copilot
-```
+## Contributing
 
-For manual installation, copy [skills/before-you-build/](skills/before-you-build/) into your agent's skills directory. The workflow uses the agent's available project-reading and web-search tools.
-
-## Usage
-
-Ask for **Before You Build** by name, or select `before-you-build` from your agent's skill picker or command menu if it has one. Agents that match skills to requests can also select it automatically.
-
-> Use Before You Build to find the simplest way to save graphics settings between launches in this Unity project. Check what's already available and wait for my decision.
-
-> Use Before You Build to evaluate resumable CSV imports in this web app. Check whether an existing job tool would cover retries and progress reporting on our current stack.
-
-If you've already chosen an approach and want to proceed immediately, say “Skip the research checkpoint.”
-
-## Use as a prompt
-
-If your agent can't load skills, attach or paste [SKILL.md](skills/before-you-build/SKILL.md) and the [research guide](skills/before-you-build/references/research-guide.md), then ask it to follow them. For a shorter version, paste this before your task or save it in the agent's persistent instructions if supported.
-
-> Before implementing a new feature, system, or tool, identify my must-haves and check whether my proposed approach fits them. Look for an existing solution in the project and its built-in capabilities. Search GitHub and relevant package registries or marketplaces for free and open-source options, including the Unity Asset Store for Unity work. Compare credible options with the simplest custom approach. Cite evidence for fit, costs, licenses, and recurring user feedback. Include review scores with review counts when available, and flag anything you couldn't verify. Recommend an approach and wait for my decision before changing files, installing dependencies, or implementing anything, even if you find no fit.
-
-If the agent lacks web access, give it relevant documentation, product listings, or reviews so it has evidence to compare.
-
-## What you get
-
-- A recommendation tied to the project's must-haves, with any assumption that affects the decision.
-- A shortlist with pros, cons, license, cost, integration effort, and direct evidence for fit.
-- Review scores with review counts where available, plus specific praise or complaints from users.
-- A clear account of missing or unverified requirements when no option fully fits.
-
-The workflow lives in [SKILL.md](skills/before-you-build/SKILL.md). The [research guide](skills/before-you-build/references/research-guide.md) defines how to evaluate evidence.
+See the [contribution guide](CONTRIBUTING.md) to report research misses or contribute changes. See the [changelog](CHANGELOG.md) for release details.

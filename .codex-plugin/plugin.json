@@ -1,12 +1,22 @@
 {
   "name": "before-you-build",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Evaluate approaches and research existing solutions before implementing a feature, system, or tool.",
+  "author": {
+    "name": "Before You Build contributors"
+  },
+  "repository": "https://github.com/MohammadMahdi-Abdolhosseini/before-you-build",
   "license": "MIT",
   "skills": "./skills/",
   "interface": {
     "displayName": "Before You Build",
-    "shortDescription": "Research existing solutions before implementing",
-    "category": "Developer Tools"
+    "shortDescription": "Research before you build",
+    "longDescription": "Before You Build helps developers decide whether to reuse, adopt, or build a feature, system, or tool. It checks the project's existing code and built-in capabilities, searches for free and open-source alternatives, and compares fit, cost, licensing, integration effort, and user feedback. It gives you a sourced recommendation and waits for your decision before making changes. External verification requires an agent with public search access.",
+    "developerName": "Before You Build contributors",
+    "category": "Developer Tools",
+    "capabilities": [],
+    "defaultPrompt": "Compare existing solutions for my planned feature and wait for my decision before changing the project.",
+    "logo": "./assets/icon.svg",
+    "composerIcon": "./assets/icon.svg"
   }
 }
